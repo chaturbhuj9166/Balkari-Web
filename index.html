@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balkari Car Rental - बलकारी कार रेंटल</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #001f3f;
+            --accent-blue: #0066cc;
+            --gold: #D4AF37;
+            --light-gold: #ffd700;
+            --dark-bg: #0a0e27;
+            --light-bg: #f5f7fa;
+            --text-dark: #1a1a1a;
+            --text-light: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--light-bg);
+            overflow-x: hidden;
+        }
+
+        /* ======================== Navigation ======================== */
+        nav {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(39, 47, 54, 0.95) 100%);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 999;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--light-gold);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--light-gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--light-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .language-toggle {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            padding: 8px 16px;
+            border: 2px solid var(--light-gold);
+            background: transparent;
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--light-gold);
+            color: var(--primary-blue);
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            background: #25d366;
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(37,211,102,0.3);
+            transition: all 0.3s ease;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(37,211,102,0.5);
+        }
+
+        /* ======================== Hero Slider ======================== */
+        .hero {
+            margin-top: 70px;
+            position: relative;
+            height: 700px;
+            overflow: hidden;
+        }
+
+        .swiper {
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6); /* Dark overlay for better text readability */
+            z-index: 1;
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        .slide-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            color: var(--light-gold);
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .slide-content p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, var(--light-gold), #ffa500);
+            color: var(--primary-blue);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(212,175,55,0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 45px rgba(212,175,55,0.5);
+        }
+
+        .swiper-button-next,
+        .swiper-button-prev {
+            color: var(--light-gold);
+            background: rgba(0,31,63,0.5);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .swiper-button-next:hover,
+        .swiper-button-prev:hover {
+            background: var(--light-gold);
+            color: var(--primary-blue);
+        }
+
+        .swiper-pagination-bullet {
+            background: rgba(255,255,255,0.5);
+            opacity: 1;
+        }
+
+        .swiper-pagination-bullet-active {
+            background: var(--light-gold);
+        }
+
+        /* ======================== Video Section ======================== */
+        .video-section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--light-gold));
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,102,204,0.2);
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .video-info {
+            padding: 25px;
+        }
+
+        .video-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        .video-desc {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* ======================== Cars Section ======================== */
+        .cars-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, rgba(0,31,63,0.05), rgba(0,102,204,0.05));
+        }
+
+        .cars-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .car-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+        }
+
+        .car-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 60px rgba(0,102,204,0.2);
+            border-top: 4px solid var(--light-gold);
+        }
+
+        .car-image {
+            height: 250px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .car-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .car-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .car-card:hover .car-image::after {
+            opacity: 1;
+        }
+
+        .car-info {
+            padding: 30px;
+        }
+
+        .car-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        .car-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .car-features li {
+            padding: 8px 0;
+            color: #666;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .car-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--light-gold);
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .price-item {
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 4px solid var(--light-gold);
+        }
+
+        .price-duration {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        .price-amount {
+            font-size: 20px;
+            font-weight: 900;
+        }
+
+        /* ======================== Pricing Table ======================== */
+        .pricing-section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .pricing-table thead {
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+            color: white;
+        }
+
+        .pricing-table th {
+            padding: 25px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .pricing-table td {
+            padding: 20px 25px;
+            border-bottom: 1px solid #f0f0f0;
+            color: var(--text-dark);
+        }
+
+        .pricing-table tbody tr:hover {
+            background: #f9f9f9;
+            transform: scale(1.01);
+        }
+
+        .pricing-table td strong {
+            color: var(--primary-blue);
+        }
+
+        /* ======================== Terms Section ======================== */
+        .terms-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, rgba(0,31,63,0.05), rgba(0,102,204,0.05));
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .terms-content {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .terms-content ol {
+            list-style-position: inside;
+            color: #555;
+            line-height: 2;
+        }
+
+        .terms-content li {
+            margin-bottom: 15px;
+            padding-left: 10px;
+        }
+
+        /* ======================== Contact Section ======================== */
+        .contact-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-blue) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .contact-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-section .section-title {
+            color: white;
+        }
+
+        .contact-section .section-title::after {
+            background: linear-gradient(90deg, var(--light-gold), rgba(212,175,55,0.5));
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-5px);
+        }
+
+        .contact-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .contact-card p {
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .contact-card a {
+            color: var(--light-gold);
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* ======================== Footer ======================== */
+        footer {
+            background: var(--dark-bg);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 2px solid var(--accent-blue);
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        /* ======================== Animations ======================== */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ======================== Responsive ======================== */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 15px;
+                font-size: 14px;
+            }
+
+            .slide-content h1 {
+                font-size: 36px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .pricing-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .pricing-table {
+                font-size: 13px;
+            }
+
+            .pricing-table th,
+            .pricing-table td {
+                padding: 12px;
+            }
+
+            .terms-content {
+                padding: 25px;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+
+            .whatsapp-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        /* Language Toggle */
+        .lang-en, .lang-hi {
+            transition: opacity 0.3s ease;
+        }
+
+        .lang-hi {
+            display: none;
+        }
+
+        body.lang-hi .lang-en {
+            display: none;
+        }
+
+        body.lang-hi .lang-hi {
+            display: inline;
+        }
+
+        body.lang-hi {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+        }
+
+        body.lang-hi h1,
+        body.lang-hi h2,
+        body.lang-hi h3 {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/918003557298" class="whatsapp-btn" title="Chat on WhatsApp">💬</a>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="assets/logo.png" alt="logo">
+            </a>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="#cars" class="lang-en">Cars</a><a href="#cars" class="lang-hi">कारें</a></li>
+                    <li><a href="#videos" class="lang-en">Videos</a><a href="#videos" class="lang-hi">वीडियो</a></li>
+                    <li><a href="#pricing" class="lang-en">Pricing</a><a href="#pricing" class="lang-hi">मूल्य</a></li>
+                    <li><a href="#contact" class="lang-en">Contact</a><a href="#contact" class="lang-hi">संपर्क</a></li>
+                </ul>
+                <div class="language-toggle">
+                    <button class="lang-btn active" onclick="setLanguage('en')" data-lang="en">English</button>
+                    <button class="lang-btn" onclick="setLanguage('hi')" data-lang="hi">हिंदी</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Slider -->
+    <section class="hero">
+        <div class="swiper">
+            <div class="swiper-wrapper">
+                <!-- Slide 1 with Mahindra Thar Background -->
+                <div class="swiper-slide slide" style="background-image: url('assets/thar-car.jfif');">
+                    <div class="slide-content">
+                        <h1><span class="lang-en">Your Journey</span><span class="lang-hi">आपकी यात्रा</span></h1>
+                        <p><span class="lang-en">Premium Self-Drive Cars in Sardarsahar</span><span class="lang-hi">सरदारशहर में प्रीमियम सेल्फ-ड्राइव कारें</span></p>
+                        <a href="#contact" class="cta-button"><span class="lang-en">Book Now</span><span class="lang-hi">अब बुक करें</span></a>
+                    </div>
+                </div>
+
+                <!-- Slide 2 with Mahindra Scorpio Background -->
+                <div class="swiper-slide slide" style="background-image: url('assets/scorpio-car.jfif');">
+                    <div class="slide-content">
+                        <h1><span class="lang-en">Your Way</span><span class="lang-hi">आपका तरीका</span></h1>
+                        <p><span class="lang-en">Experience Freedom & Comfort</span><span class="lang-hi">स्वतंत्रता और आराम का अनुभव करें</span></p>
+                        <a href="#cars" class="cta-button"><span class="lang-en">Explore Cars</span><span class="lang-hi">कारें देखें</span></a>
+                    </div>
+                </div>
+
+                <!-- Slide 3 with Toyota Innova Background -->
+                <div class="swiper-slide slide" style="background-image: url('assets/innova-car.jfif');">
+                    <div class="slide-content">
+                        <h1><span class="lang-en">Affordable Prices</span><span class="lang-hi">सस्ती कीमतें</span></h1>
+                        <p><span class="lang-en">Best Rates for Self-Drive Rentals</span><span class="lang-hi">सेल्फ-ड्राइव किराए के लिए सर्वोत्तम दरें</span></p>
+                        <a href="#pricing" class="cta-button"><span class="lang-en">See Pricing</span><span class="lang-hi">मूल्य देखें</span></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="video-section" id="videos">
+        <h2 class="section-title">
+            <span class="lang-en">Featured Videos</span>
+            <span class="lang-hi">विशेष वीडियो</span>
+        </h2>
+
+        <div class="video-grid">
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <iframe src="assets/WhatsApp Video 2026-06-08 at 5.19.38 AM.mp4" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <div class="video-info">
+                    <div class="video-title"><span class="lang-en">Car Tour</span><span class="lang-hi">कार टूर</span></div>
+                    <div class="video-desc"><span class="lang-en">Explore our premium vehicle collection</span><span class="lang-hi">हमारे प्रीमियम वाहन संग्रह का अन्वेषण करें</span></div>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <iframe src="assets/WhatsApp Video 2026-06-08 at 5.19.45 AM.mp4" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <div class="video-info">
+                    <div class="video-title"><span class="lang-en">Customer Reviews</span><span class="lang-hi">ग्राहक समीक्षा</span></div>
+                    <div class="video-desc"><span class="lang-en">See what our customers say</span><span class="lang-hi">देखें हमारे ग्राहक क्या कहते हैं</span></div>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <iframe src="assets/WhatsApp Video 2026-06-08 at 5.19.38 AM.mp4" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <div class="video-info">
+                    <div class="video-title"><span class="lang-en">How to Book</span><span class="lang-hi">कैसे बुक करें</span></div>
+                    <div class="video-desc"><span class="lang-en">Simple steps to rent your car</span><span class="lang-hi">अपनी कार किराए पर लेने के सरल कदम</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cars Section -->
+    <section class="cars-section" id="cars">
+        <div class="cars-container">
+            <h2 class="section-title">
+                <span class="lang-en">Our Fleet</span>
+                <span class="lang-hi">हमारी बेड़ी</span>
+            </h2>
+
+            <div class="cars-grid">
+                <!-- Maruti Swift -->
+                <div class="car-card">
+                    <div class="car-image">
+                        <img src="assets/swift-car.jpg" alt="Maruti Swift">
+                    </div>
+                    <div class="car-info">
+                        <div class="car-name">Maruti Swift</div>
+                        <ul class="car-features">
+                            <li><span class="lang-en">Compact & Reliable</span><span class="lang-hi">कॉम्पैक्ट और विश्वसनीय</span></li>
+                            <li><span class="lang-en">Fuel Efficient</span><span class="lang-hi">ईंधन कुशल</span></li>
+                            <li><span class="lang-en">Perfect for City</span><span class="lang-hi">शहर के लिए आदर्श</span></li>
+                        </ul>
+                        <div class="pricing-grid">
+                            <div class="price-item">
+                                <div class="price-duration">6 HRS</div>
+                                <div class="price-amount">₹1500</div>
+                            </div>
+                            <div class="price-item">
+                                <div class="price-duration">12 HRS</div>
+                                <div class="price-amount">₹2500</div>
+                            </div>
+                            <div class="price-item">
+                                <div class="price-duration">24 HRS</div>
+                                <div class="price-amount">₹4000</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mahindra Thar -->
+                <div class="car-card">
+                    <div class="car-image">
+                        <img src="assets/thar-car.jfif" alt="Mahindra Thar">
+                    </div>
+                    <div class="car-info">
+                        <div class="car-name">Mahindra Thar</div>
+                        <ul class="car-features">
+                            <li><span class="lang-en">Spacious SUV</span><span class="lang-hi">विशाल एसयूवी</span></li>
+                            <li><span class="lang-en">Modern Features</span><span class="lang-hi">आधुनिक सुविधाएं</span></li>
+                            <li><span class="lang-en">Family Comfort</span><span class="lang-hi">पारिवारिक आराम</span></li>
+                        </ul>
+                        <div class="pricing-grid">
+                            <div class="price-item">
+                                <div class="price-duration">6 HRS</div>
+                                <div class="price-amount">₹2000</div>
+                            </div>
+                            <div class="price-item">
+                                <div class="price-duration">12 HRS</div>
+                                <div class="price-amount">₹4000</div>
+                            </div>
+                            <div class="price-item">
+                                <div class="price-duration">24 HRS</div>
+                                <div class="price-amount">₹7000</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mahindra Scorpio -->
+                <div class="car-card">
+                    <div class="car-image">
+                        <img src="assets/scorpio-car.jfif" alt="Mahindra Scorpio">
+                    </div>
+                    <div class="car-info">
+                        <div class="car-name">Mahindra Scorpio</div>
+                        <ul class="car-features">
+                            <li><span class="lang-en">Premium SUV</span><span class="lang-hi">प्रीमियम एसयूवी</span></li>
+                            <li><span class="lang-en">High Performance</span><span class="lang-hi">उच्च प्रदर्शन</span></li>
+                            <li><span class="lang-en">Luxury Comfort</span><span class="lang-hi">विलासी आराम</span></li>
+                        </ul>
+                        <div class="pricing-grid">
+                            <div class="price-item">
+                                <div class="price-duration">6 HRS</div>
+                                <div class="price-amount">₹2000</div>
+                            </div>
+                            <div class="price-item">
+                                <div class="price-duration">12 HRS</div>
+                                <div class="price-amount">₹4000</div>
+                            </div>
+                            <div class="price-item">
+                                <div class="price-duration">24 HRS</div>
+                                <div class="price-amount">₹7000</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mahindra Camper -->
+                <div class="car-card">
+                    <div class="car-image">
+                        <img src="assets/camper-car.webp" alt="Mahindra Camper">
+                    </div>
+                    <div class="car-info">
+                        <div class="car-name">Mahindra Camper</div>
+                        <ul class="car-features">
+                            <li><span class="lang-en">Rugged & Strong</span><span class="lang-hi">टिकाऊ और मजबूत</span></li>
+                            <li><span class="lang-en">Great for Cargo</span><span class="lang-hi">सामान के लिए बेहतरीन</span></li>
+                            <li><span class="lang-en">Off-Road Ready</span><span class="lang-hi">ऑफ-रोड के लिए तैयार</span></li>
+                        </ul>
+                        <div class="pricing-grid">
+                            <div class="price-item">
+                                <div class="price-duration">12 HRS</div>
+                                <div class="price-amount">₹3000</div>
+                            </div>
+                            <div class="price-item">
+                                <div class="price-duration">24 HRS</div>
+                                <div class="price-amount">₹5000</div>
+                            </div>
+                            <div class="price-item">
+                                <div class="price-duration">OTD</div>
+                                <div class="price-amount">Call</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Maruti Brezza -->
+                <div class="car-card">
+                    <div class="car-image">
+                        <img src="assets/Brezza-car.webp" alt="Maruti Brezza">
+                    </div>
+                    <div class="car-info">
+                        <div class="car-name">Maruti Suzuki Brezza</div>
+                        <ul class="car-features">
+                            <li><span class="lang-en">Rugged & Strong</span><span class="lang-hi">टिकाऊ और मजबूत</span></li>
+                            <li><span class="lang-en">Great for Cargo</span><span class="lang-hi">सामान के लिए बेहतरीन</span></li>
+                            <li><span class="lang-en">Off-Road Ready</span><span class="lang-hi">ऑफ-रोड के लिए तैयार</span></li>
+                        </ul>
+                        <div class="pricing-grid">
+                            <div class="price-item">
+                                <div class="price-duration">12 HRS</div>
+                                <div class="price-amount">₹3000</div>
+                            </div>
+                            <div class="price-item">
+                                <div class="price-duration">24 HRS</div>
+                                <div class="price-amount">₹5000</div>
+                            </div>
+                            <div class="price-item">
+                                <div class="price-duration">OTD</div>
+                                <div class="price-amount">Call</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hyundai Creta -->
+                <div class="car-card">
+                    <div class="car-image">
+                        <img src="assets/creta-car.jfif" alt="Hyundai Creta">
+                    </div>
+                    <div class="car-info">
+                        <div class="car-name">Hyundai Creta</div>
+                        <ul class="car-features">
+                            <li><span class="lang-en">Rugged & Strong</span><span class="lang-hi">टिकाऊ और मजबूत</span></li>
+                            <li><span class="lang-en">Great for Cargo</span><span class="lang-hi">सामान के लिए बेहतरीन</span></li>
+                            <li><span class="lang-en">Off-Road Ready</span><span class="lang-hi">ऑफ-रोड के लिए तैयार</span></li>
+                        </ul>
+                        <div class="pricing-grid">
+                            <div class="price-item">
+                                <div class="price-duration">12 HRS</div>
+                                <div class="price-amount">₹3000</div>
+                            </div>
+                            <div class="price-item">
+                                <div class="price-duration">24 HRS</div>
+                                <div class="price-amount">₹5000</div>
+                            </div>
+                            <div class="price-item">
+                                <div class="price-duration">OTD</div>
+                                <div class="price-amount">Call</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Toyota Innova -->
+                <div class="car-card">
+                    <div class="car-image">
+                        <img src="assets/innova-car.jfif" alt="Toyota Innova">
+                    </div>
+                    <div class="car-info">
+                        <div class="car-name">Toyota Innova</div>
+                        <ul class="car-features">
+                            <li><span class="lang-en">Rugged & Strong</span><span class="lang-hi">टिकाऊ और मजबूत</span></li>
+                            <li><span class="lang-en">Great for Cargo</span><span class="lang-hi">सामान के लिए बेहतरीन</span></li>
+                            <li><span class="lang-en">Off-Road Ready</span><span class="lang-hi">ऑफ-रोड के लिए तैयार</span></li>
+                        </ul>
+                        <div class="pricing-grid">
+                            <div class="price-item">
+                                <div class="price-duration">12 HRS</div>
+                                <div class="price-amount">₹3000</div>
+                            </div>
+                            <div class="price-item">
+                                <div class="price-duration">24 HRS</div>
+                                <div class="price-amount">₹5000</div>
+                            </div>
+                            <div class="price-item">
+                                <div class="price-duration">OTD</div>
+                                <div class="price-amount">Call</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Maruti Alto -->
+                <div class="car-card">
+                    <div class="car-image">
+                        <img src="assets/alto-car.jpg" alt="Maruti Alto">
+                    </div>
+                    <div class="car-info">
+                        <div class="car-name">Maruti Alto</div>
+                        <ul class="car-features">
+                            <li><span class="lang-en">Rugged & Strong</span><span class="lang-hi">टिकाऊ और मजबूत</span></li>
+                            <li><span class="lang-en">Great for Cargo</span><span class="lang-hi">सामान के लिए बेहतरीन</span></li>
+                            <li><span class="lang-en">Off-Road Ready</span><span class="lang-hi">ऑफ-रोड के लिए तैयार</span></li>
+                        </ul>
+                        <div class="pricing-grid">
+                            <div class="price-item">
+                                <div class="price-duration">12 HRS</div>
+                                <div class="price-amount">₹3000</div>
+                            </div>
+                            <div class="price-item">
+                                <div class="price-duration">24 HRS</div>
+                                <div class="price-amount">₹5000</div>
+                            </div>
+                            <div class="price-item">
+                                <div class="price-duration">OTD</div>
+                                <div class="price-amount">Call</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section" id="pricing">
+        <h2 class="section-title">
+            <span class="lang-en">Pricing Details</span>
+            <span class="lang-hi">मूल्य विवरण</span>
+        </h2>
+
+        <table class="pricing-table">
+            <thead>
+                <tr>
+                    <th><span class="lang-en">Car Model</span><span class="lang-hi">कार मॉडल</span></th>
+                    <th><span class="lang-en">6 Hours</span><span class="lang-hi">6 घंटे</span></th>
+                    <th><span class="lang-en">12 Hours</span><span class="lang-hi">12 घंटे</span></th>
+                    <th><span class="lang-en">24 Hours</span><span class="lang-hi">24 घंटे</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Maruti Swift</strong></td>
+                    <td>₹1,500</td>
+                    <td>₹2,500</td>
+                    <td>₹4,000</td>
+                </tr>
+                <tr>
+                    <td><strong>Mahindra Thar</strong></td>
+                    <td>₹2,000</td>
+                    <td>₹4,000</td>
+                    <td>₹7,000</td>
+                </tr>
+                <tr>
+                    <td><strong>Mahindra Scorpio</strong></td>
+                    <td>₹2,000</td>
+                    <td>₹4,000</td>
+                    <td>₹7,000</td>
+                </tr>
+                <tr>
+                    <td><strong>Mahindra Camper</strong></td>
+                    <td><span class="lang-en">Call</span><span class="lang-hi">कॉल</span></td>
+                    <td>₹3,000</td>
+                    <td>₹5,000</td>
+                </tr>
+                <tr>
+                    <td><strong>Maruti Brezza</strong></td>
+                    <td><span class="lang-en">Call</span><span class="lang-hi">कॉल</span></td>
+                    <td>₹3,000</td>
+                    <td>₹5,000</td>
+                </tr>
+                <tr>
+                    <td><strong>Hyundai Creta</strong></td>
+                    <td><span class="lang-en">Call</span><span class="lang-hi">कॉल</span></td>
+                    <td>₹3,000</td>
+                    <td>₹5,000</td>
+                </tr>
+                <tr>
+                    <td><strong>Toyota Innova</strong></td>
+                    <td><span class="lang-en">Call</span><span class="lang-hi">कॉल</span></td>
+                    <td>₹3,000</td>
+                    <td>₹5,000</td>
+                </tr>
+                <tr>
+                    <td><strong>Maruti Alto</strong></td>
+                    <td><span class="lang-en">Call</span><span class="lang-hi">कॉल</span></td>
+                    <td>₹3,000</td>
+                    <td>₹5,000</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Terms Section -->
+    <section class="terms-section">
+        <h2 class="section-title">
+            <span class="lang-en">Terms & Conditions</span>
+            <span class="lang-hi">शर्तें और शर्तें</span>
+        </h2>
+
+        <div class="terms-content">
+            <ol>
+                <li><span class="lang-en">Fuel surcharge of ₹1500 if car limit exceeds 80 km from Sardarsahar</span><span class="lang-hi">सरदारशहर से 80 किमी की सीमा से अधिक होने पर ₹1500 का ईंधन सरचार्ज</span></li>
+                <li><span class="lang-en">Diesel/petrol charges ₹1500 for fuel replacement</span><span class="lang-hi">ईंधन के प्रतिस्थापन के लिए डीजल/पेट्रोल चार्ज ₹1500</span></li>
+                <li><span class="lang-en">Band/Discount surcharge of ₹3000</span><span class="lang-hi">₹3000 का बैंड/डिस्काउंट सरचार्ज</span></li>
+                <li><span class="lang-en">Full security deposit charged if RPM exceeds 3000</span><span class="lang-hi">आरपीएम 3000 से अधिक होने पर पूरी सुरक्षा जमा ली जाएगी</span></li>
+                <li><span class="lang-en">Extra km charges ₹14 to ₹17 per km</span><span class="lang-hi">अतिरिक्त किमी चार्ज ₹14 से ₹17 प्रति किमी तक</span></li>
+                <li><span class="lang-en">6 hour minimum booking at 20 km limit per 6 hour slot</span><span class="lang-hi">6 घंटे की न्यूनतम बुकिंग 20 किमी प्रति 6 घंटे की सीमा तक</span></li>
+                <li><span class="lang-en">Valid License, Aadhar, and PAN Card required</span><span class="lang-hi">वैध लाइसेंस, आधार और पैन कार्ड आवश्यक है</span></li>
+                <li><span class="lang-en">No refund if car returned late</span><span class="lang-hi">यदि कार देर से वापस की जाती है तो कोई रिफंड नहीं</span></li>
+                <li><span class="lang-en">All damages must be reported within 24 hours</span><span class="lang-hi">सभी नुकसान 24 घंटों के भीतर रिपोर्ट किए जाने चाहिए</span></li>
+                <li><span class="lang-en">Driver's age must be 21 years or above</span><span class="lang-hi">ड्राइवर की आयु 21 वर्ष या अधिक होनी चाहिए</span></li>
+                <li><span class="lang-en">Parking charges applied as per actual usage</span><span class="lang-hi">वास्तविक उपयोग के अनुसार पार्किंग शुल्क लागू</span></li>
+                <li><span class="lang-en">Zero deductible insurance available</span><span class="lang-hi">शून्य कटौती योग्य बीमा उपलब्ध है</span></li>
+                <li><span class="lang-en">WhatsApp booking confirmation required</span><span class="lang-hi">व्हाट्सऐप बुकिंग पुष्टि आवश्यक है</span></li>
+                <li><span class="lang-en">Cancellation charges: 50% if cancelled 24hrs before</span><span class="lang-hi">रद्दीकरण शुल्क: 24 घंटे पहले रद्द किए गए तो 50%</span></li>
+                <li><span class="lang-en">GPS tracking & emergency assistance available 24/7</span><span class="lang-hi">जीपीएस ट्रैकिंग और आपातकालीन सहायता 24/7 उपलब्ध है</span></li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="contact-content">
+            <h2 class="section-title">
+                <span class="lang-en">Get In Touch</span>
+                <span class="lang-hi">हमसे संपर्क करें</span>
+            </h2>
+
+            <div class="contact-info">
+                <div class="contact-card">
+                    <h3>👨‍💼 <span class="lang-en">Ishu Choudhary</span><span class="lang-hi">इशु चौधरी</span></h3>
+                    <p>
+                        <a href="https://wa.me/919310083429">📱 9310083429</a><br>
+                        <span class="lang-en">Self-Drive Specialist</span>
+                        <span class="lang-hi">सेल्फ-ड्राइव विशेषज्ञ</span>
+                    </p>
+                </div>
+
+                <div class="contact-card">
+                    <h3>👩‍💼 <span class="lang-en">Honey Poonia</span><span class="lang-hi">हनी पूनिया</span></h3>
+                    <p>
+                        <a href="https://wa.me/918769910168">📱 8769910168</a><br>
+                        <span class="lang-en">Operations Manager</span>
+                        <span class="lang-hi">संचालन प्रबंधक</span>
+                    </p>
+                </div>
+
+                <div class="contact-card">
+                    <h3>📍 <span class="lang-en">Location</span><span class="lang-hi">स्थान</span></h3>
+                    <p>
+                        <span class="lang-en">Sardarsahar, Churu<br>Rajasthan, India</span>
+                        <span class="lang-hi">सरदारशहर, चूरू<br>राजस्थान, भारत</span>
+                    </p>
+                </div>
+
+                <div class="contact-card">
+                    <h3>📞 <span class="lang-en">Proprietor</span><span class="lang-hi">मालिक</span></h3>
+                    <p>
+                        <a href="https://wa.me/918003557298">8003557298</a><br>
+                        <span class="lang-en">WhatsApp Booking</span>
+                        <span class="lang-hi">व्हाट्सऐप बुकिंग</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            <span class="lang-en">&copy; 2026 Balkari Car Rental. All rights reserved.</span>
+            <span class="lang-hi">&copy; 2026 बलकारी कार रेंटल। सर्वाधिकार सुरक्षित।</span>
+        </p>
+        <p>
+            <span class="lang-en">Follow us on Instagram: <strong>@balkari_car_rental_sardarsahar</strong></span>
+            <span class="lang-hi">हमें Instagram पर फॉलो करें: <strong>@balkari_car_rental_sardarsahar</strong></span>
+        </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <script>
+        const swiper = new Swiper('.swiper', {
+            loop: true,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            effect: 'fade',
+            fadeEffect: {
+                crossFade: true
+            },
+        });
+
+        function setLanguage(lang) {
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-lang="${lang}"]`).classList.add('active');
+
+            if (lang === 'hi') {
+                document.body.classList.add('lang-hi');
+            } else {
+                document.body.classList.remove('lang-hi');
+            }
+
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+            setLanguage(savedLang);
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
